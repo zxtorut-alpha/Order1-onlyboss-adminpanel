@@ -50,7 +50,19 @@
         .header h1 {
             font-family: 'Oswald', sans-serif; font-size: 1.4rem;
             color: var(--red); text-transform: uppercase; letter-spacing: 1px;
+            display: flex; flex-direction: column;
         }
+        .header h1 span.sub { font-size: 0.6rem; color: #555; font-family: 'Inter', sans-serif; letter-spacing: 1px; margin-top: 2px;}
+
+        /* Access Code Top Button */
+        .btn-access-top {
+            background: rgba(255, 204, 0, 0.1); color: var(--yellow);
+            border: 1px solid rgba(255, 204, 0, 0.3); padding: 8px 14px;
+            border-radius: 10px; font-size: 0.75rem; font-weight: 700;
+            cursor: pointer; text-transform: uppercase; transition: 0.2s;
+            display: flex; align-items: center; gap: 6px;
+        }
+        .btn-access-top:active { transform: scale(0.95); background: var(--yellow); color: #000; }
 
         /* --- Admin Form --- */
         .admin-form {
@@ -168,7 +180,7 @@
         #toast {
             position: fixed; bottom: 30px; left: 50%; 
             background: #fff; color: #000; padding: 14px 35px;
-            border-radius: 50px; font-weight: 800; z-index: 2000;
+            border-radius: 50px; font-weight: 800; z-index: 3000;
             box-shadow: 0 10px 30px rgba(0,0,0,0.5);
             opacity: 0; visibility: hidden; transform: translate(-50%, 20px) scale(0.9);
             transition: all 0.4s var(--ios-spring);
@@ -176,15 +188,83 @@
         #toast.show { opacity: 1; visibility: visible; transform: translate(-50%, 0) scale(1); }
 
         .empty-search { text-align: center; padding: 20px; color: var(--text-dim); font-size: 0.8rem; font-style: italic; }
+
+        /* --- iOS Style Apple Pay Modal (For Access Code) --- */
+        .ios-modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+            z-index: 2000; opacity: 0; visibility: hidden; transition: 0.4s var(--ios-spring);
+            display: flex; align-items: flex-end; justify-content: center;
+        }
+        .ios-modal-overlay.show { opacity: 1; visibility: visible; }
+        
+        .ios-modal-sheet {
+            background: #1c1c1e; width: 100%; max-width: 500px;
+            padding: 20px 25px 40px; border-radius: 30px 30px 0 0;
+            transform: translateY(100%); transition: transform 0.5s cubic-bezier(0.32, 0.72, 0, 1);
+            text-align: center; border-top: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 -10px 40px rgba(0,0,0,0.5);
+        }
+        .ios-modal-overlay.show .ios-modal-sheet { transform: translateY(0); }
+        
+        .ios-handle { width: 40px; height: 5px; background: #555; border-radius: 5px; margin: 0 auto 20px; }
+        
+        .ios-modal-sheet h3 { font-family: 'Inter', sans-serif; font-size: 1.3rem; color: #fff; margin-bottom: 25px; }
+        
+        .code-display-box {
+            display: flex; align-items: center; justify-content: space-between;
+            background: #000; border: 1px solid #333; padding: 15px 20px;
+            border-radius: 14px; margin-bottom: 25px; box-shadow: inset 0 2px 10px rgba(0,0,0,0.5);
+        }
+        .code-display-box span { font-family: 'Oswald'; font-size: 1.5rem; color: var(--yellow); letter-spacing: 3px; }
+        .copy-btn { background: transparent; border: none; color: #888; font-size: 1.3rem; cursor: pointer; transition: 0.2s;}
+        .copy-btn:active { color: #fff; transform: scale(0.9); }
+
+        .ios-btn-update {
+            background: var(--blue); color: #fff; width: 100%; padding: 18px;
+            border-radius: 16px; font-weight: 800; border: none; font-size: 1rem;
+            cursor: pointer; transition: 0.2s; text-transform: uppercase; margin-top: 10px;
+        }
+        .ios-btn-update:active { transform: scale(0.96); background: #0066cc; }
+        
+        .ios-btn-cancel {
+            background: transparent; color: #888; width: 100%; padding: 15px;
+            border: none; font-size: 0.95rem; font-weight: 600; cursor: pointer; margin-top: 10px; text-transform: uppercase;
+        }
     </style>
 </head>
 <body>
 
+    <div class="ios-modal-overlay" id="accessModal">
+        <div class="ios-modal-sheet">
+            <div class="ios-handle"></div>
+            <i class="fa-solid fa-shield-halved" style="font-size: 3rem; color: var(--blue); margin-bottom: 15px; filter: drop-shadow(0 0 10px rgba(0,136,255,0.4));"></i>
+            <h3>Access Code Settings</h3>
+            
+            <div style="font-size: 0.75rem; color: #888; text-transform: uppercase; text-align: left; margin-bottom: 8px; font-weight: bold;">Current Active Code</div>
+            <div class="code-display-box">
+                <span id="currentAccessCode">LOADING...</span>
+                <button class="copy-btn" id="copyCodeBtn" title="Copy Code"><i class="fa-regular fa-copy"></i></button>
+            </div>
+
+            <div style="font-size: 0.75rem; color: #888; text-transform: uppercase; text-align: left; margin-bottom: 8px; font-weight: bold;">Change Code</div>
+            <input type="text" id="newAccessCode" placeholder="ENTER NEW CODE" style="text-transform: uppercase; text-align: center; letter-spacing: 2px;">
+            
+            <button class="ios-btn-update" id="updateCodeBtn">Update Code</button>
+            <button class="ios-btn-cancel" id="closeAccessModalBtn">Close</button>
+        </div>
+    </div>
+
     <div id="toast">SUCCESS</div>
 
     <div class="header">
-        <h1>1Nonly<span>.Admin</span></h1>
-        <div style="font-size: 0.7rem; color: #555; font-weight: bold; letter-spacing: 1px;">ZxTORUT MASTER</div>
+        <h1>
+            1Nonly<span>.Admin</span>
+            <span class="sub">ZXTORUT MASTER</span>
+        </h1>
+        <button class="btn-access-top" id="openAccessModalBtn">
+            <i class="fa-solid fa-key"></i> Key
+        </button>
     </div>
 
     <form id="adminForm" class="admin-form">
@@ -251,7 +331,7 @@
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-        import { getFirestore, collection, addDoc, onSnapshot, deleteDoc, doc, updateDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+        import { getFirestore, collection, addDoc, onSnapshot, deleteDoc, doc, updateDoc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyBUyUhse0_qoIW9vn0HNClUW92PNmCpjoc",
@@ -266,11 +346,62 @@
         const db = getFirestore(app);
         const colRef = collection(db, "sensitivities");
 
+        // --- ACCESS CODE MODAL LOGIC (Apple Pay Style) ---
+        const accessModal = document.getElementById('accessModal');
+        const currentCodeDisplay = document.getElementById('currentAccessCode');
+        const newCodeInput = document.getElementById('newAccessCode');
+
+        document.getElementById('openAccessModalBtn').addEventListener('click', async () => {
+            accessModal.classList.add('show');
+            try {
+                const docRef = doc(db, "settings", "access");
+                const docSnap = await getDoc(docRef);
+                if (docSnap.exists()) {
+                    currentCodeDisplay.innerText = docSnap.data().code;
+                } else {
+                    currentCodeDisplay.innerText = "NOT SET";
+                }
+            } catch (e) {
+                currentCodeDisplay.innerText = "ERROR";
+            }
+        });
+
+        document.getElementById('closeAccessModalBtn').addEventListener('click', () => {
+            accessModal.classList.remove('show');
+            newCodeInput.value = ''; // clear input on close
+        });
+
+        // Copy Code Logic
+        document.getElementById('copyCodeBtn').addEventListener('click', () => {
+            const codeToCopy = currentCodeDisplay.innerText;
+            if(codeToCopy !== "LOADING..." && codeToCopy !== "ERROR" && codeToCopy !== "NOT SET") {
+                navigator.clipboard.writeText(codeToCopy);
+                showToast("CODE COPIED!");
+            }
+        });
+
+        // Update Code Logic
+        document.getElementById('updateCodeBtn').addEventListener('click', async () => {
+            const newCode = newCodeInput.value.trim().toUpperCase();
+            if (!newCode) { showToast("Enter a valid code!"); return; }
+
+            try {
+                // setDoc used here so it creates the document if it doesn't exist
+                await setDoc(doc(db, "settings", "access"), { code: newCode });
+                currentCodeDisplay.innerText = newCode;
+                newCodeInput.value = '';
+                showToast("ACCESS CODE UPDATED!");
+                setTimeout(() => { accessModal.classList.remove('show'); }, 500);
+            } catch (e) {
+                showToast("Failed to update code!");
+            }
+        });
+
+        // --- FORM SUBMIT LOGIC ---
         let editMode = false;
         let currentEditId = null;
-        let allDevicesData = []; // Store data locally for fast searching
+        let allDevicesData = []; 
 
-        // --- SUBMIT LOGIC ---
         const form = document.getElementById('adminForm');
         form.addEventListener('submit', async (e) => {
             e.preventDefault();
@@ -313,14 +444,13 @@
             snapshot.forEach((d) => {
                 allDevicesData.push({ id: d.id, data: d.data() });
             });
-            renderTable(); // Initial Render
+            renderTable(); 
         });
 
         // --- REAL-TIME SEARCH LOGIC ---
         const searchInput = document.getElementById('liveSearch');
         searchInput.addEventListener('input', renderTable);
 
-        // --- RENDER TABLE FUNCTION ---
         function renderTable() {
             const tbody = document.getElementById('dbBody');
             tbody.innerHTML = "";
@@ -332,7 +462,6 @@
                 const data = item.data;
                 const id = item.id;
 
-                // Check if device name matches search term
                 if (data.deviceName.toLowerCase().includes(searchTerm)) {
                     matchCount++;
                     const row = document.createElement('tr');
@@ -365,7 +494,6 @@
                 }
             });
 
-            // If no match found
             if (matchCount === 0) {
                 tbody.innerHTML = `<tr><td colspan="5" class="empty-search">No device found matching "${searchTerm}"</td></tr>`;
             }
