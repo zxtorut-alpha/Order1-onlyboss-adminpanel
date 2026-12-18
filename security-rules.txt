@@ -1,0 +1,189 @@
+================================================================================
+FIREBASE SECURITY RULES - READ & WRITE ACCESS CONTROLS
+================================================================================
+
+PROJECT: Admin Panel (nonly-cb160)
+DATE: 2026-12-18
+
+================================================================================
+FIRESTORE DATABASE RULES
+================================================================================
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // === ACCESS CODE SETTINGS ===
+    // Admin panel - open access, no login required
+    match /settings/{docId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // === SENSITIVITY CONFIGURATIONS ===
+    // Admin panel - open access, no login required
+    match /sensitivities/{document=**} {
+      allow read: if true;
+      allow write: if true;
+      allow update, delete: if true;
+    }
+
+    // === ACCESS CODE (LEGACY) ===
+    match /access/{docId} {
+      allow read: if true;
+      allow write: if true;
+    }
+  }
+}
+
+================================================================================
+FIREBASE AUTHENTICATION RULES
+================================================================================
+
+For full authentication, you need to:
+
+1. Enable Authentication in Firebase Console
+2. Configure provider (Email/Password, Google, etc.)
+
+=== Email/Password Authentication Rules ===
+
+// In your Firebase Auth settings, configure:
+// - Password strength: Minimum 8 characters
+// - Email verification: Required for sensitive operations
+// - Account lockout: After 5 failed attempts
+
+// Example: Restrict write operations based on email domain
+match /users/{userId} {
+  allow read: if request.auth != null;
+  allow write: if request.auth.token.email.endsWith('@yourdomain.com');
+}
+
+================================================================================
+RTDB (Real-time Database) RULES (if used)
+================================================================================
+
+{
+  "rules": {
+    ".read": "auth != null || now < 2026-12-19T00:00:00.000Z",
+    ".write": "auth != null",
+
+    "settings": {
+      "access": {
+        ".read": "auth != null",
+        ".write": "auth != null"
+      }
+    },
+
+    "sensitivities": {
+      ".indexOn": ["deviceName"]
+    }
+  }
+}
+
+================================================================================
+STORAGE RULES (for any file uploads)
+================================================================================
+
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /{allPaths=**} {
+      allow read, write: if request.auth != null;
+    }
+  }
+}
+
+================================================================================
+ACCESS CONTROL MATRIX
+================================================================================
+
+ADMIN PANEL (Open access - no login required):
+Protection: None (trusted environment)
+| Collection      | Read    | Write   | Update  | Delete  |
+|-----------------|---------|---------|---------|---------|
+| settings        | Anyone  | Anyone  | Anyone  | Anyone  |
+| sensitivities   | Anyone  | Anyone  | Anyone  | Anyone  |
+| access (legacy) | Anyone  | Anyone  | Anyone  | Anyone  |
+
+MAINSITE (User-facing):
+Protection: Access Code Check (in app logic)
+| Collection      | Read    | Write   | Update  | Delete  |
+|-----------------|---------|---------|---------|---------|
+| settings        | Anyone  | Anyone  | Anyone  | Anyone  |
+| sensitivities   | Anyone  | Anyone  | Anyone  | Anyone  |
+| access (legacy) | Anyone  | Anyone  | Anyone  | Anyone  |
+
+================================================================================
+IMPLEMENTATION NOTES
+================================================================================
+
+1. DEPLOY RULES:
+   firebase deploy --only firestore:rules
+
+2. TEST RULES LOCALLY:
+   firebase emulators:start --only firestore
+
+3. VIEW RULES IN CONSOLE:
+   Firebase Console > Firestore Database > Rules tab
+
+4. BEST PRACTICES:
+   - Always require authentication for write operations
+   - Use custom claims for role-based access
+   - Enable App Check in production
+   - Regularly audit rule changes
+
+================================================================================
+CUSTOM CLAIMS FOR ROLE-BASED ACCESS
+================================================================================
+
+// Add to your authentication logic for role-based access:
+
+// Admin users
+allow write: if request.auth.token.admin == true;
+
+// Regular users
+allow read: if request.auth.token.role in ['user', 'admin'];
+
+// Set custom claims in your backend:
+// admin.auth().setCustomUserClaims(uid, { admin: true })
+
+================================================================================
+APP CHECK INTEGRATION
+================================================================================
+
+// Add App Check to protect against unauthorized access:
+match /databases/{database}/documents {
+  match /sensitivities/{document=**} {
+    allow read: if request.auth != null && request.time < timestamp.date(2027, 1, 1);
+    allow write: if request.auth != null;
+  }
+}
+
+================================================================================
+FIRESTORE INDEXES (optional but recommended)
+================================================================================
+
+{
+  "indexes": [
+    {
+      "collection": "sensitivities",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "deviceName",
+          "mode": "ASCENDING"
+        }
+      ]
+    }
+  ],
+  "fieldOverrides": [
+    {
+      "collection": "sensitivities",
+      "fieldPath": "deviceName",
+      "indexes": [],
+      "propertyFilters": []
+    }
+  ]
+}
+
+================================================================================
