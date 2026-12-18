@@ -3,8 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <title>1Nonly | Mobile Admin Console</title>
-    
+
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Oswald:wght@700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
@@ -27,6 +28,8 @@
             -webkit-tap-highlight-color: transparent;
             outline: none;
         }
+
+        html, body { height: 100%; }
 
         body {
             background: var(--bg);
@@ -74,9 +77,9 @@
             box-shadow: 0 10px 30px rgba(0,0,0,0.4);
         }
 
-        .admin-form.editing-mode { 
-            border-color: var(--yellow); 
-            box-shadow: 0 10px 40px rgba(255, 204, 0, 0.15); 
+        .admin-form.editing-mode {
+            border-color: var(--yellow);
+            box-shadow: 0 10px 40px rgba(255, 204, 0, 0.15);
             transform: translateY(-2px);
         }
 
@@ -88,7 +91,7 @@
             text-transform: uppercase; margin-bottom: 6px; font-weight: 700;
         }
 
-        .grid-inputs { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-bottom: 15px;}
+        .grid-inputs { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-bottom: 15px; }
 
         /* Smooth Inputs & Selects */
         input, select {
@@ -96,10 +99,10 @@
             padding: 14px; border-radius: 12px; color: #fff;
             font-size: 16px; transition: all 0.3s var(--ios-ease);
         }
-        select { appearance: none; cursor: pointer; } 
-        
-        input:focus, select:focus { 
-            border-color: var(--red); 
+        select { appearance: none; cursor: pointer; }
+
+        input:focus, select:focus {
+            border-color: var(--red);
             background: #111;
             transform: scale(1.02);
             box-shadow: 0 0 15px rgba(255, 26, 26, 0.15);
@@ -119,28 +122,28 @@
             border-radius: 12px; margin-top: 10px; font-weight: 700;
             text-transform: uppercase; cursor: pointer;
             transition: all 0.3s var(--ios-ease);
-            opacity: 0; visibility: hidden; 
+            opacity: 0; visibility: hidden;
             max-height: 0; margin-top: 0; padding: 0; border-width: 0;
             overflow: hidden;
         }
         #cancelEdit.show {
-            opacity: 1; visibility: visible; 
+            opacity: 1; visibility: visible;
             max-height: 60px; margin-top: 10px; padding: 14px; border-width: 1px;
         }
         #cancelEdit:active { transform: scale(0.96); }
 
         /* --- Admin Search Bar --- */
         .db-header {
-            display: flex; justify-content: space-between; align-items: center; 
+            display: flex; justify-content: space-between; align-items: center;
             margin-bottom: 15px; flex-wrap: wrap; gap: 10px;
         }
         .db-header h3 { font-size: 0.9rem; color: var(--text-dim); text-transform: uppercase; }
-        
+
         .admin-search-wrapper { position: relative; width: 100%; max-width: 300px; }
         .admin-search-wrapper i { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: var(--text-dim); }
-        .admin-search { 
-            padding: 12px 15px 12px 40px; border-radius: 10px; 
-            background: var(--card); border: 1px solid var(--brd); 
+        .admin-search {
+            padding: 12px 15px 12px 40px; border-radius: 10px;
+            background: var(--card); border: 1px solid var(--brd);
             box-shadow: 0 5px 15px rgba(0,0,0,0.3); font-size: 0.9rem;
         }
 
@@ -165,9 +168,9 @@
         .extra-badge { display: inline-block; font-size: 0.6rem; color: #aaa; background: #000; padding: 4px 8px; border-radius: 6px; border: 1px solid #333; margin-top: 6px; font-weight: 600;}
 
         .action-btns { display: flex; gap: 8px; justify-content: flex-end; }
-        
+
         .edit-btn, .delete-btn {
-            border: none; padding: 8px 14px; border-radius: 8px; 
+            border: none; padding: 8px 14px; border-radius: 8px;
             font-size: 0.7rem; font-weight: 700; cursor: pointer; text-transform: uppercase;
             transition: all 0.2s var(--ios-spring);
         }
@@ -178,7 +181,7 @@
         .delete-btn:active { transform: scale(0.9); background: var(--red); color: #fff; }
 
         #toast {
-            position: fixed; bottom: 30px; left: 50%; 
+            position: fixed; bottom: 30px; left: 50%;
             background: #fff; color: #000; padding: 14px 35px;
             border-radius: 50px; font-weight: 800; z-index: 3000;
             box-shadow: 0 10px 30px rgba(0,0,0,0.5);
@@ -189,7 +192,7 @@
 
         .empty-search { text-align: center; padding: 20px; color: var(--text-dim); font-size: 0.8rem; font-style: italic; }
 
-        /* --- iOS Style Apple Pay Modal (For Access Code) --- */
+        /* --- iOS Style Modal Overlay --- */
         .ios-modal-overlay {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
             background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
@@ -197,7 +200,7 @@
             display: flex; align-items: flex-end; justify-content: center;
         }
         .ios-modal-overlay.show { opacity: 1; visibility: visible; }
-        
+
         .ios-modal-sheet {
             background: #1c1c1e; width: 100%; max-width: 500px;
             padding: 20px 25px 40px; border-radius: 30px 30px 0 0;
@@ -206,11 +209,11 @@
             box-shadow: 0 -10px 40px rgba(0,0,0,0.5);
         }
         .ios-modal-overlay.show .ios-modal-sheet { transform: translateY(0); }
-        
+
         .ios-handle { width: 40px; height: 5px; background: #555; border-radius: 5px; margin: 0 auto 20px; }
-        
-        .ios-modal-sheet h3 { font-family: 'Inter', sans-serif; font-size: 1.3rem; color: #fff; margin-bottom: 25px; }
-        
+
+        .ios-modal-sheet h3 { font-family: 'Inter', sans-serif; font-size: 1.3rem; color: #fff; margin-bottom: 15px; }
+
         .code-display-box {
             display: flex; align-items: center; justify-content: space-between;
             background: #000; border: 1px solid #333; padding: 15px 20px;
@@ -226,21 +229,79 @@
             cursor: pointer; transition: 0.2s; text-transform: uppercase; margin-top: 10px;
         }
         .ios-btn-update:active { transform: scale(0.96); background: #0066cc; }
-        
+
         .ios-btn-cancel {
             background: transparent; color: #888; width: 100%; padding: 15px;
             border: none; font-size: 0.95rem; font-weight: 600; cursor: pointer; margin-top: 10px; text-transform: uppercase;
         }
+
+        /* Loading Overlay */
+        .loading-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.75);
+            display: flex; align-items: center; justify-content: center;
+            z-index: 3000; opacity: 0; visibility: hidden; transition: opacity 0.3s var(--smooth-curve);
+        }
+        .loading-overlay.show { opacity: 1; visibility: visible; }
+
+        .loading-content {
+            text-align: center;
+        }
+        .loading-content .spinner {
+            width: 35px; height: 35px; border: 3px solid rgba(255,255,255,0.2);
+            border-top-color: var(--blue); border-radius: 50%; animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .loading-content p { color: #888; font-size: 0.9rem; }
+
+        /* Error Modal */
+        .error-modal {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            display: flex; align-items: center; justify-content: center;
+            z-index: 3000; opacity: 0; visibility: hidden; transition: opacity 0.4s var(--ios-spring);
+        }
+        .error-modal.show { opacity: 1; visibility: visible; }
+
+        .error-sheet {
+            background: #1c1c1e; padding: 30px 25px; border-radius: 20px;
+            text-align: center; border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+            max-width: 400px;
+        }
+        .error-sheet h3 { font-family: 'Oswald'; font-size: 1.4rem; color: var(--red); margin-bottom: 15px; }
+        .error-sheet p { color: #aaa; font-size: 0.9rem; margin-bottom: 20px; line-height: 1.5; }
+        .error-sheet button {
+            background: var(--red); color: #fff; border: none; padding: 12px 25px;
+            border-radius: 10px; font-weight: 700; cursor: pointer; text-transform: uppercase;
+        }
+        .error-sheet button:active { transform: scale(0.95); }
     </style>
 </head>
 <body>
+
+    <div class="error-modal" id="errorModal">
+        <div class="error-sheet">
+            <h3 id="errorTitle">Error</h3>
+            <p id="errorMessage">An error occurred.</p>
+            <button id="errorCloseBtn">OK</button>
+        </div>
+    </div>
+
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-content">
+            <div class="spinner"></div>
+            <p>Connecting to Firebase...</p>
+        </div>
+    </div>
 
     <div class="ios-modal-overlay" id="accessModal">
         <div class="ios-modal-sheet">
             <div class="ios-handle"></div>
             <i class="fa-solid fa-shield-halved" style="font-size: 3rem; color: var(--blue); margin-bottom: 15px; filter: drop-shadow(0 0 10px rgba(0,136,255,0.4));"></i>
             <h3>Access Code Settings</h3>
-            
+
             <div style="font-size: 0.75rem; color: #888; text-transform: uppercase; text-align: left; margin-bottom: 8px; font-weight: bold;">Current Active Code</div>
             <div class="code-display-box">
                 <span id="currentAccessCode">LOADING...</span>
@@ -248,14 +309,14 @@
             </div>
 
             <div style="font-size: 0.75rem; color: #888; text-transform: uppercase; text-align: left; margin-bottom: 8px; font-weight: bold;">Change Code</div>
-            <input type="text" id="newAccessCode" placeholder="ENTER NEW CODE" style="text-transform: uppercase; text-align: center; letter-spacing: 2px;">
-            
+            <input type="text" id="newAccessCode" placeholder="ENTER NEW CODE" style="text-transform: uppercase; text-align: center; letter-spacing: 2px;" maxlength="20">
+
             <button class="ios-btn-update" id="updateCodeBtn">Update Code</button>
             <button class="ios-btn-cancel" id="closeAccessModalBtn">Close</button>
         </div>
     </div>
 
-    <div id="toast">SUCCESS</div>
+    <div id="toast">Message</div>
 
     <div class="header">
         <h1>
@@ -269,20 +330,20 @@
 
     <form id="adminForm" class="admin-form">
         <h2 id="formTitle" style="font-size: 0.8rem; margin-bottom: 15px; color: var(--text-dim);">ADD NEW DEVICE</h2>
-        
+
         <div class="form-row">
             <label>Device Name</label>
-            <input type="text" id="devName" placeholder="e.g. iPhone 15 Pro Max" required>
+            <input type="text" id="devName" placeholder="e.g. iPhone 15 Pro Max" required maxlength="30">
         </div>
 
         <div class="grid-inputs">
             <div>
                 <label>DPI</label>
-                <input type="number" id="dpi" inputmode="numeric" placeholder="e.g. 400" required>
+                <input type="number" id="dpi" inputmode="numeric" placeholder="e.g. 400" required min="0" max="999">
             </div>
             <div>
                 <label>Fire Btn (%)</label>
-                <input type="number" id="fireBtn" inputmode="numeric" placeholder="e.g. 45" required>
+                <input type="number" id="fireBtn" inputmode="numeric" placeholder="e.g. 45" required min="0" max="100">
             </div>
             <div>
                 <label>Force 4X MSA</label>
@@ -292,14 +353,14 @@
                 </select>
             </div>
         </div>
-        
+
         <div class="grid-inputs">
-            <div><label>General</label><input type="number" id="gen" inputmode="numeric" placeholder="00" required></div>
-            <div><label>Red Dot</label><input type="number" id="red" inputmode="numeric" placeholder="00" required></div>
-            <div><label>2x Scope</label><input type="number" id="s2" inputmode="numeric" placeholder="00" required></div>
-            <div><label>4x Scope</label><input type="number" id="s4" inputmode="numeric" placeholder="00" required></div>
-            <div><label>Sniper</label><input type="number" id="snp" inputmode="numeric" placeholder="00" required></div>
-            <div><label>Free Look</label><input type="number" id="fl" inputmode="numeric" placeholder="00" required></div>
+            <div><label>General</label><input type="number" id="gen" inputmode="numeric" placeholder="00" required min="0" max="150"></div>
+            <div><label>Red Dot</label><input type="number" id="red" inputmode="numeric" placeholder="00" required min="0" max="150"></div>
+            <div><label>2x Scope</label><input type="number" id="s2" inputmode="numeric" placeholder="00" required min="0" max="150"></div>
+            <div><label>4x Scope</label><input type="number" id="s4" inputmode="numeric" placeholder="00" required min="0" max="150"></div>
+            <div><label>Sniper</label><input type="number" id="snp" inputmode="numeric" placeholder="00" required min="0" max="150"></div>
+            <div><label>Free Look</label><input type="number" id="fl" inputmode="numeric" placeholder="00" required min="0" max="150"></div>
         </div>
 
         <button type="submit" id="submitBtn" class="btn-submit">Publish To Cloud</button>
@@ -310,7 +371,7 @@
         <h3>Cloud Database</h3>
         <div class="admin-search-wrapper">
             <i class="fa-solid fa-magnifying-glass"></i>
-            <input type="text" id="liveSearch" class="admin-search" placeholder="Search device to edit/del...">
+            <input type="text" id="liveSearch" class="admin-search" placeholder="Search device to edit/del..." maxlength="30">
         </div>
     </div>
 
@@ -333,20 +394,65 @@
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
         import { getFirestore, collection, addDoc, onSnapshot, deleteDoc, doc, updateDoc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
+        // Admin Panel Firebase config (zxtorut-e project - same as mainsite)
         const firebaseConfig = {
-            apiKey: "AIzaSyBUyUhse0_qoIW9vn0HNClUW92PNmCpjoc",
-            authDomain: "nonly-cb160.firebaseapp.com",
-            projectId: "nonly-cb160",
-            storageBucket: "nonly-cb160.firebasestorage.app",
-            messagingSenderId: "49260369408",
-            appId: "1:49260369408:web:8546954b43d72dcf742ae5"
+            apiKey: "AIzaSyBvqJ7cnMj3QGNMrkPxkIcASTArTalF33w",
+            authDomain: "zxtorut-e.firebaseapp.com",
+            projectId: "zxtorut-e",
+            storageBucket: "zxtorut-e.firebasestorage.app",
+            messagingSenderId: "913962754970",
+            appId: "1:913962754970:web:ce2a90972d6cf459f0d023"
         };
 
-        const app = initializeApp(firebaseConfig);
-        const db = getFirestore(app);
-        const colRef = collection(db, "sensitivities");
+        let app;
+        let db;
+        let initialized = false;
+        let editMode = false;
+        let currentEditId = null;
+        let allDevicesData = [];
+        let toastTimeout;
+        let loadingTimeout;
 
-        // --- ACCESS CODE MODAL LOGIC (Apple Pay Style) ---
+        async function initFirebase() {
+            if (initialized) return;
+            showLoading("Initializing Firebase...");
+
+            try {
+                app = initializeApp(firebaseConfig);
+                db = getFirestore(app);
+                initialized = true;
+                hideLoading();
+                loadDevices();
+            } catch (e) {
+                console.error("Firebase init error:", e);
+                hideLoading();
+                showError("Firebase Connection Error", "Failed to connect to database server.");
+            }
+        }
+
+        function showLoading(message) {
+            document.getElementById('loadingOverlay').classList.add('show');
+            document.querySelector('#loadingOverlay p').textContent = message || 'Loading...';
+        }
+
+        function hideLoading() {
+            document.getElementById('loadingOverlay').classList.remove('show');
+            clearTimeout(loadingTimeout);
+        }
+
+        function showError(title, message) {
+            document.getElementById('errorTitle').innerText = title;
+            document.getElementById('errorMessage').innerText = message;
+            document.getElementById('errorModal').classList.add('show');
+        }
+
+        function hideError() {
+            document.getElementById('errorModal').classList.remove('show');
+        }
+
+        document.getElementById('errorCloseBtn').addEventListener('click', hideError);
+
+        // --- Access Code Modal Logic ---
         const accessModal = document.getElementById('accessModal');
         const currentCodeDisplay = document.getElementById('currentAccessCode');
         const newCodeInput = document.getElementById('newAccessCode');
@@ -354,6 +460,9 @@
         document.getElementById('openAccessModalBtn').addEventListener('click', async () => {
             accessModal.classList.add('show');
             try {
+                if (!initialized) await initFirebase();
+                if (!db) return;
+
                 const docRef = doc(db, "settings", "access");
                 const docSnap = await getDoc(docRef);
                 if (docSnap.exists()) {
@@ -362,21 +471,21 @@
                     currentCodeDisplay.innerText = "NOT SET";
                 }
             } catch (e) {
+                console.error("Access modal error:", e);
                 currentCodeDisplay.innerText = "ERROR";
             }
         });
 
         document.getElementById('closeAccessModalBtn').addEventListener('click', () => {
             accessModal.classList.remove('show');
-            newCodeInput.value = ''; // clear input on close
+            newCodeInput.value = '';
         });
 
         // Copy Code Logic
         document.getElementById('copyCodeBtn').addEventListener('click', () => {
             const codeToCopy = currentCodeDisplay.innerText;
             if(codeToCopy !== "LOADING..." && codeToCopy !== "ERROR" && codeToCopy !== "NOT SET") {
-                navigator.clipboard.writeText(codeToCopy);
-                showToast("CODE COPIED!");
+                navigator.clipboard.writeText(codeToCopy).then(() => showToast("CODE COPIED!")).catch(() => showToast("Copy failed!"));
             }
         });
 
@@ -386,68 +495,85 @@
             if (!newCode) { showToast("Enter a valid code!"); return; }
 
             try {
-                // setDoc used here so it creates the document if it doesn't exist
+                if (!initialized) await initFirebase();
+                if (!db) return;
+
                 await setDoc(doc(db, "settings", "access"), { code: newCode });
                 currentCodeDisplay.innerText = newCode;
                 newCodeInput.value = '';
                 showToast("ACCESS CODE UPDATED!");
                 setTimeout(() => { accessModal.classList.remove('show'); }, 500);
             } catch (e) {
+                console.error("Update code error:", e);
                 showToast("Failed to update code!");
             }
         });
 
-        // --- FORM SUBMIT LOGIC ---
-        let editMode = false;
-        let currentEditId = null;
-        let allDevicesData = []; 
-
+        // --- Device Form Submit Logic ---
         const form = document.getElementById('adminForm');
         form.addEventListener('submit', async (e) => {
             e.preventDefault();
             const submitBtn = document.getElementById('submitBtn');
-            
-            submitBtn.style.transform = "scale(0.96)";
-            setTimeout(() => submitBtn.style.transform = "scale(1)", 150);
 
-            const data = {
-                deviceName: document.getElementById('devName').value,
-                dpi: document.getElementById('dpi').value,
-                fireBtn: document.getElementById('fireBtn').value,
-                forceMx: document.getElementById('forceMx').value,
-                general: document.getElementById('gen').value,
-                redDot: document.getElementById('red').value,
-                scope2x: document.getElementById('s2').value,
-                scope4x: document.getElementById('s4').value,
-                sniper: document.getElementById('snp').value,
-                freeLook: document.getElementById('fl').value,
-                timestamp: new Date()
-            };
+            submitBtn.disabled = true;
 
             try {
+                if (!initialized) await initFirebase();
+                if (!db) { submitBtn.disabled = false; return; }
+
+                const data = {
+                    deviceName: document.getElementById('devName').value.trim(),
+                    dpi: document.getElementById('dpi').value,
+                    fireBtn: document.getElementById('fireBtn').value,
+                    forceMx: document.getElementById('forceMx').value,
+                    general: document.getElementById('gen').value,
+                    redDot: document.getElementById('red').value,
+                    scope2x: document.getElementById('s2').value,
+                    scope4x: document.getElementById('s4').value,
+                    sniper: document.getElementById('snp').value,
+                    freeLook: document.getElementById('fl').value,
+                    timestamp: new Date()
+                };
+
                 if (editMode) {
                     await updateDoc(doc(db, "sensitivities", currentEditId), data);
                     showToast("UPDATED SUCCESSFULLY");
-                    exitEditMode();
+                    setTimeout(exitEditMode, 1000);
                 } else {
-                    await addDoc(colRef, data);
+                    await addDoc(collection(db, "sensitivities"), data);
                     showToast("PUBLISHED SUCCESSFULLY");
                     form.reset();
-                    document.getElementById('forceMx').value = "OFF"; 
+                    document.getElementById('forceMx').value = "OFF";
                 }
-            } catch (err) { alert(err.message); }
+            } catch (err) {
+                console.error("Form submit error:", err);
+                showError("Submission Error", err.message || "Failed to save data");
+            } finally {
+                submitBtn.disabled = false;
+            }
         });
 
-        // --- FETCH DATA & STORE LOCALLY ---
-        onSnapshot(colRef, (snapshot) => {
-            allDevicesData = [];
-            snapshot.forEach((d) => {
-                allDevicesData.push({ id: d.id, data: d.data() });
-            });
-            renderTable(); 
-        });
+        // --- Load Devices ---
+        async function loadDevices() {
+            try {
+                if (!initialized) await initFirebase();
+                if (!db) return;
 
-        // --- REAL-TIME SEARCH LOGIC ---
+                const colRef = collection(db, "sensitivities");
+                onSnapshot(colRef, (snapshot) => {
+                    allDevicesData = [];
+                    snapshot.forEach((d) => {
+                        allDevicesData.push({ id: d.id, data: d.data() });
+                    });
+                    renderTable();
+                });
+            } catch (e) {
+                console.error("Load devices error:", e);
+                showError("Database Error", "Failed to load devices.");
+            }
+        }
+
+        // --- Real-Time Search Logic ---
         const searchInput = document.getElementById('liveSearch');
         searchInput.addEventListener('input', renderTable);
 
@@ -455,19 +581,20 @@
             const tbody = document.getElementById('dbBody');
             tbody.innerHTML = "";
             const searchTerm = searchInput.value.trim().toLowerCase();
-            let delay = 0; 
+
+            let delay = 0;
             let matchCount = 0;
 
             allDevicesData.forEach((item) => {
                 const data = item.data;
                 const id = item.id;
 
-                if (data.deviceName.toLowerCase().includes(searchTerm)) {
+                if (searchTerm === '' || data.deviceName.toLowerCase().includes(searchTerm)) {
                     matchCount++;
                     const row = document.createElement('tr');
-                    
+
                     row.style.animationDelay = `${delay}s`;
-                    delay += 0.05; 
+                    delay += 0.05;
 
                     const dpiText = data.dpi ? data.dpi : "N/A";
                     const fireText = data.fireBtn ? data.fireBtn + "%" : "N/A";
@@ -486,10 +613,10 @@
                             <button class="delete-btn">Del</button>
                         </td>
                     `;
-                    
+
                     row.querySelector('.edit-btn').onclick = () => enterEditMode(id, data);
                     row.querySelector('.delete-btn').onclick = () => removeConfig(id);
-                    
+
                     tbody.appendChild(row);
                 }
             });
@@ -499,11 +626,11 @@
             }
         }
 
-        // --- EDIT MODE LOGIC ---
+        // --- Edit Mode Logic ---
         window.enterEditMode = (id, data) => {
             editMode = true;
             currentEditId = id;
-            
+
             const formTitle = document.getElementById('formTitle');
             const submitBtn = document.getElementById('submitBtn');
             const cancelBtn = document.getElementById('cancelEdit');
@@ -513,8 +640,8 @@
             submitBtn.innerText = "Update Config";
             submitBtn.style.background = "var(--yellow)";
             submitBtn.style.color = "#000";
-            
-            cancelBtn.classList.add('show'); 
+
+            cancelBtn.classList.add('show');
             form.classList.add('editing-mode');
 
             document.getElementById('devName').value = data.deviceName;
@@ -536,7 +663,7 @@
             currentEditId = null;
             form.reset();
             document.getElementById('forceMx').value = "OFF";
-            
+
             const formTitle = document.getElementById('formTitle');
             const submitBtn = document.getElementById('submitBtn');
             const cancelBtn = document.getElementById('cancelEdit');
@@ -546,21 +673,28 @@
             submitBtn.innerText = "Publish To Cloud";
             submitBtn.style.background = "var(--red)";
             submitBtn.style.color = "#fff";
-            
-            cancelBtn.classList.remove('show'); 
+
+            cancelBtn.classList.remove('show');
             form.classList.remove('editing-mode');
         };
 
-        // --- DELETE LOGIC ---
+        // --- Delete Logic ---
         window.removeConfig = async (id) => {
             if (confirm("Permanently delete this device setting?")) {
-                await deleteDoc(doc(db, "sensitivities", id));
-                showToast("ENTRY REMOVED");
-                if (id === currentEditId) exitEditMode();
+                try {
+                    if (!initialized) await initFirebase();
+                    if (!db) return;
+
+                    await deleteDoc(doc(db, "sensitivities", id));
+                    showToast("ENTRY REMOVED");
+                    if (id === currentEditId) exitEditMode();
+                } catch (err) {
+                    showError("Delete Error", err.message || "Failed to delete entry");
+                }
             }
         };
 
-        let toastTimeout;
+        // --- Toast Notification ---
         function showToast(msg) {
             const toast = document.getElementById('toast');
             toast.innerText = msg;
@@ -568,6 +702,9 @@
             clearTimeout(toastTimeout);
             toastTimeout = setTimeout(() => { toast.classList.remove('show'); }, 2500);
         }
+
+        // --- Initialize on page load ---
+        initFirebase();
     </script>
 </body>
 </html>
